@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🤓 BLUE Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
+
+<section id="quiz" class="band" hidden>
+  <div class="quiz">
+    <div class="center"><h2 id="qCount">Question 1/31</h2><p class="sub">Answer honestly. Biased answers make biased estimates.</p></div>
+    <div class="bar"><i id="qBar" style="width:0%"></i></div>
+    <h3 class="qtext" id="qText"></h3>
+    <div class="opts" id="qOpts"></div>
+    <div class="qnav"><button class="link" id="backBtn" type="button">Previous question</button><button class="link" id="quitBtn" type="button">Start over</button></div>
+  </div>
+</section>
+
+<section id="result" class="band" hidden>
+  <div class="wrap tv-nav res-nav"><button class="link" id="resHome" type="button">← Home</button><button class="link" id="resTypes" type="button">Explore all 32 types →</button></div>
+  <div class="wrap center res-head"><h2>Your type</h2><p class="sub">The estimate is in. Here’s the type that fits you best.</p></div>
+  <div class="wrap res">
+    <div><div id="resCard"></div><p class="disclaim">Unbiased, but not consistent: take it again and your estimate may vary.</p></div>
+    <div class="side">
+      <h3>Closest matches</h3>
+      <p>Ranked by similarity to all 32 types, using your average answer on each dimension. Tap a type to see it. Main effects count double and break any ties. Below 60%, you get H₀.</p>
+      <ul class="runners" id="runners"></ul>
+      <p class="lb-share" id="lbShare" hidden></p>
+      <div class="actions"><button class="pill brown" id="copyBtn" type="button">Save my result</button><button class="pill line" id="againBtn" type="button">Take it again</button></div>
+      <div class="copied" id="copied" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="typeView" class="band tv" hidden>
+  <div class="wrap tv-nav"><button class="link" id="tvBack" type="button">← All 32 types</button></div>
+  <div class="wrap res" style="margin-top:12px">
+    <div id="tvCard"></div>
+    <div class="side">
+      <h3 id="tvName"></h3>
+      <p class="tagline" id="tvTag"></p>
+      <p>The bars show this type’s typical profile on each dimension. Your own result is matched against profiles like this one.</p>
+      <p>Is this you? Take the test to find out how close you are.</p>
+      <button class="pill" id="tvStart" type="button">Take the test</button>
+      <div class="pn"><button class="pill line" id="tvPrev" type="button">Previous type</button><button class="pill line" id="tvNext" type="button">Next type</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="home1" class="band">
+  <div class="wrap hero">
+    <div class="hero-text center">
+      <p class="brand"><span class="bl">B</span>EST <span class="bl">L</span>INEAR <span class="bl">U</span>NBIASED <span class="bl">E</span>VALUATION</p>
+      <h1><span>BLUE test</span><small>Fit the model, find your type</small></h1>
+      <p class="lede" style="margin-inline:auto">The minimum-variance estimate of who you are, as a statistician.</p>
+      <div class="hero-cta"><button class="pill" id="startBtn" type="button">Start the test</button></div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 520 420" role="img" aria-label="Three statisticians relaxing inside the bars of a histogram, one reading, one lounging, one with headphones">
+        <g class="ink" filter="url(#rough)" stroke="var(--brown)" stroke-width="3">
+          <path d="M176 122C170 134 176 142 184 142M234 122C240 134 234 142 226 142"/>
+          <path d="M172 160C172 128 180 112 205 112C230 112 238 128 238 160Z" fill="var(--cream)"/>
+          <circle cx="205" cy="86" r="22" fill="var(--cream)"/>
+          <path d="M183 84C183 58 227 58 227 82C218 74 200 72 190 80Z" fill="var(--brown)"/>
+          <path d="M199 98Q205 103 211 98"/><circle cx="198" cy="90" r="1.5" fill="var(--brown)"/><circle cx="212" cy="90" r="1.5" fill="var(--brown)"/>
+          <path d="M182 128L205 136L228 128V150L205 158L182 150Z" fill="var(--cream)"/><path d="M205 136V158M188 136l12 4M188 143l12 4M210 140l12-4M210 147l12-4" stroke-width="1.5"/>
+          <path d="M300 168L286 122L306 110M350 168L364 122L344 110"/>
+          <path d="M294 200C294 170 302 156 325 156C348 156 356 170 356 200Z" fill="var(--cream)"/>
+          <circle cx="325" cy="130" r="21" fill="var(--cream)"/>
+          <path d="M304 126C306 104 344 104 346 126C336 118 316 116 304 126Z" fill="var(--brown)"/>
+          <path d="M316 133q4 3 8 0M330 133q4 3 8 0M319 142Q325 147 331 142"/>
+          <path d="M62 270C62 244 70 232 90 232C110 232 118 244 118 270Z" fill="var(--cream)"/>
+          <circle cx="90" cy="208" r="20" fill="var(--cream)"/>
+          <path d="M70 206C70 186 110 186 110 204C102 198 84 196 70 206Z" fill="var(--brown)"/>
+          <path d="M67 212C64 178 116 178 113 212"/>
+          <rect x="61" y="203" width="10" height="18" rx="4" fill="var(--brown)"/><rect x="109" y="203" width="10" height="18" rx="4" fill="var(--brown)"/>
+          <circle cx="84" cy="205" r="1.5" fill="var(--brown)"/><circle cx="97" cy="205" r="1.5" fill="var(--brown)"/><path d="M85 215Q91 219 97 215"/>
+          <rect x="40" y="262" width="100" height="118" rx="6" fill="var(--cream)"/><rect x="47" y="268" width="86" height="14" rx="5" fill="var(--brown)"/>
+          <rect x="150" y="152" width="110" height="228" rx="6" fill="var(--cream)"/><rect x="157" y="158" width="96" height="14" rx="5" fill="var(--brown)"/>
+          <rect x="270" y="192" width="110" height="188" rx="6" fill="var(--cream)"/><rect x="277" y="198" width="96" height="14" rx="5" fill="var(--brown)"/>
+          <path d="M458 280C470 268 474 254 472 238"/><circle cx="472" cy="234" r="5" fill="var(--cream)"/>
+          <path d="M410 298C410 278 416 268 435 268C454 268 460 278 460 298Z" fill="var(--cream)"/>
+          <circle cx="435" cy="244" r="19" fill="var(--cream)"/>
+          <path d="M416 240C417 220 453 220 454 238C445 232 428 230 416 240Z" fill="var(--brown)"/>
+          <circle cx="428" cy="246" r="6" fill="var(--cream)" stroke-width="2.2"/><circle cx="443" cy="246" r="6" fill="var(--cream)" stroke-width="2.2"/><path d="M434 246h3M422 245l-5-2M449 245l5-2" stroke-width="2.2"/>
+          <circle cx="428" cy="246" r="1.5" fill="var(--brown)"/><circle cx="443" cy="246" r="1.5" fill="var(--brown)"/><path d="M430 256Q435.5 260 441 256"/>
+          <rect x="390" y="292" width="90" height="88" rx="6" fill="var(--cream)"/><rect x="397" y="298" width="76" height="14" rx="5" fill="var(--brown)"/>
+          <path d="M60 300h60M60 318h60M170 200h70M170 222h70M290 236h70M290 258h70M405 330h60M405 348h60" stroke-width="1.5" stroke-dasharray="3 6"/>
+          <path d="M16 380H504M95 380v9M205 380v9M325 380v9M435 380v9"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="home2" class="band about">
+  <div class="wrap about-grid">
+    <div><div id="sampleCard"></div><p class="sample">Sample result. Yours will differ, statistically speaking.</p></div>
+    <div class="about-text center">
+      <h2>A love letter to every statistician</h2>
+      <p>Born from daily arguments with colleagues and quiet moments of self-doubt about who we really are. Bayesian or frequentist? Theorist or applied researcher? Early bird or extension expert? Solo leveling or Social butterfly?</p>
+      <p>BLUE settles it. Answer 31 questions and we’ll estimate which of 32 types you are, plus two special ones. Unbiased, minimum variance, no therapy required.</p>
+      <div class="facts"><div><b>31</b>questions</div><div><b>10</b>dimensions</div><div><b>~5</b>minutes</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="axesSec" class="band lineup">
+  <div class="crew" aria-hidden="true"><div class="mate tl"><svg viewBox="30 50 180 200"><g class="ink" filter="url(#rough)" stroke="var(--brown)" stroke-width="3"><path d="M104 126C80 120 62 108 44 96M156 126C178 116 192 100 204 84M115 148L105 195L92 235M145 148L158 192L168 235"/><path d="M70 150C105 150 105 60 130 60C155 60 155 150 190 150Z" fill="var(--cream)"/><path d="M121 124Q130 132 139 124"/><circle cx="122" cy="110" r="2.5" fill="var(--brown)"/><circle cx="138" cy="110" r="2.5" fill="var(--brown)"/><ellipse cx="86" cy="238" rx="12" ry="6" fill="var(--brown)"/><ellipse cx="176" cy="238" rx="12" ry="6" fill="var(--brown)"/></g></svg></div><div class="mate tr"><svg viewBox="280 28 150 220"><g class="ink" filter="url(#rough)" stroke="var(--brown)" stroke-width="3"><path d="M310 95C292 80 286 60 290 38M370 100C392 108 404 124 410 140M325 153L318 196L326 236M355 153L380 186L404 200M340 40V75M326 40H354"/><rect x="310" y="75" width="60" height="78" rx="4" fill="var(--cream)"/><path d="M310 128H370"/><path d="M331 110Q340 117 349 110"/><circle cx="332" cy="98" r="2.5" fill="var(--brown)"/><circle cx="348" cy="98" r="2.5" fill="var(--brown)"/><ellipse cx="334" cy="239" rx="12" ry="6" fill="var(--brown)"/><ellipse cx="412" cy="203" rx="12" ry="6" fill="var(--brown)"/></g></svg></div><div class="mate bl"><svg viewBox="468 60 185 190"><g class="ink" filter="url(#rough)" stroke="var(--brown)" stroke-width="3"><path d="M520 125C500 118 488 104 480 88M600 118C622 112 634 100 642 84M548 153L540 196L528 236M572 153L584 196L594 236"/><rect x="520" y="108" width="26" height="45" fill="var(--cream)"/><rect x="546" y="70" width="28" height="83" fill="var(--cream)"/><rect x="574" y="95" width="26" height="58" fill="var(--cream)"/><path d="M553 106Q560 112 567 106"/><circle cx="553" cy="94" r="2.5" fill="var(--brown)"/><circle cx="567" cy="94" r="2.5" fill="var(--brown)"/><ellipse cx="520" cy="239" rx="12" ry="6" fill="var(--brown)"/><ellipse cx="602" cy="239" rx="12" ry="6" fill="var(--brown)"/></g></svg></div><div class="mate br"><svg viewBox="672 22 178 225"><g class="ink" filter="url(#rough)" stroke="var(--brown)" stroke-width="3"><path d="M724 110C704 106 690 92 684 76M812 76C830 62 836 46 834 30M756 146L748 192L740 236M784 146L800 190L812 236"/><circle cx="770" cy="100" r="48" fill="var(--cream)"/><path d="M772 108L813 126M772 108L790 146"/><path d="M748 96Q757 103 766 96"/><circle cx="749" cy="84" r="2.5" fill="var(--brown)"/><circle cx="765" cy="84" r="2.5" fill="var(--brown)"/><ellipse cx="732" cy="239" rx="12" ry="6" fill="var(--brown)"/><ellipse cx="820" cy="239" rx="12" ry="6" fill="var(--brown)"/></g></svg></div></div>
+  <div class="wrap center"><h2>Ten dimensions, three levels</h2><p class="sub">Each dimension has three levels: Low, Middle or High, scored from three questions. Main effects decide your type; side effects fine-tune the match. </p></div>
+  <div class="wrap axgrid" id="axGrid"></div>
+</section>
+
+<section class="band menu" id="menuSec">
+  <div class="wrap center"><h2>All 32 types</h2><p class="sub" style="color:var(--cream)">Hover over a card to flip it. Click or tap it to open the full type.</p></div>
+  <div class="wrap" id="typeGroups" style="margin-top:32px"></div>
+  <div class="gap"></div>
+  <div class="wrap center"><h2>Special types</h2></div>
+  <div class="wrap specials" id="specials"></div>
+</section>
+
+<section class="band lb" id="lbSec" hidden>
+  <div class="lb-card">
+    <div class="lb-head"><h2>Leaderboard</h2><span class="lb-total" id="lbTotal"></span></div>
+    <ol class="lb-list" id="lbList"></ol>
+    <div class="lb-rare"><h3>Rare types</h3><div class="chips" id="lbRare"></div></div>
+    <p class="lb-note">Each browser counts once, with its latest result. Only the type is stored: no names, answers or personal details.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fgrid3">
+    <div class="fcol">
+      <h3>About</h3>
+      <p>Inspired by MBTI and SBTI, but BLUE is not a personality test. It’s a test for those statisticians who have confused themselves about their identity, or who simply love classifying things, including themselves.</p>
+      <p>The test is made for entertainment purpose only, so please don’t take it too seriously. Like any good estimator here, your test result is unbiased, but not consistent.</p>
+    </div>
+    <div class="fcol">
+      <h3>Made by</h3>
+      <p><a href="https://yvesypher.github.io/personal-website/">Minh Nguyen</a> during the <a href="https://numbat.space/">NUMBAT</a> hackathon 2026.</p>
+    </div>
+    <p class="word" aria-label="Best Linear Unbiased Evaluation"><span><span class="bl">B</span>EST</span><span><span class="bl">L</span>INEAR</span><span><span class="bl">U</span>NBIASED</span><span><span class="bl">E</span>VALUATION</span></p>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
